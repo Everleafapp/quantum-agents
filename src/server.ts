@@ -11,7 +11,7 @@ import { NAME, VERSION } from "./version.js";
 
 export const INSTRUCTIONS =
   "Everleaf Quantum Kit tools. scan_address reports whether an address's public key is already on-chain (and so open " +
-  "to a future quantum attack) and what balance sits under it. Report results plainly: no machine today can break " +
+  "to a future quantum attack) and what balance sits under it; explain_exposure explains a verdict. Report results plainly: no machine today can break " +
   "these keys, and nothing here is 'quantum-proof'.";
 
 /** The tools this context exposes. */
