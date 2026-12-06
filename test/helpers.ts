@@ -1,4 +1,4 @@
-import type { exposure } from "@everleaf/quantum-kit";
+import { vault as kitVault, type exposure } from "@everleaf/quantum-kit";
 import { readConfig, type Config } from "../src/config.js";
 import { callTool } from "../src/server.js";
 import type { Context, ToolDef } from "../src/tools/types.js";
@@ -44,3 +44,38 @@ export async function call(t: ToolDef, args: unknown, c: Context): Promise<{ ok:
 
 export const hex32 = (byte: number) => "0x" + byte.toString(16).padStart(2, "0").repeat(32);
 export const word = (n: number | bigint) => "0x" + BigInt(n).toString(16).padStart(64, "0");
+
+/** A fake chain holding one Leaf Vault (or nothing, or some other contract). Getter answers can be overridden. */
+export function mockVaultNet(o: {
+  vault: string;
+  deployed?: boolean;
+  isLeafVault?: boolean;
+  nonce?: number;
+  balance?: bigint;
+  state?: Partial<Record<"root" | "pubSeed" | "guardianRoot" | "pendingRoot", string> & Record<"epoch" | "nextLeaf" | "nextReserved" | "guardianEpoch" | "nextGuardianLeaf" | "recoveryReadyAt", number>>;
+}) {
+  const deployed = o.deployed ?? true;
+  const s = { root: hex32(0), pubSeed: hex32(0), epoch: 0, nextLeaf: 0, nextReserved: 4080, guardianRoot: hex32(0), guardianEpoch: 0, nextGuardianLeaf: 0, pendingRoot: hex32(0), recoveryReadyAt: 0, ...o.state };
+  const getters: Record<string, string> = {};
+  for (const [k, v] of Object.entries(s)) getters[selectorHex(`${k}()`)] = typeof v === "number" ? word(v) : v;
+  return mockNet((_url, method, params) => {
+    const isVault = String(params[0]?.to ?? params[0]).toLowerCase() === o.vault.toLowerCase();
+    switch (method) {
+      case "eth_getTransactionCount":
+        return "0x" + (o.nonce ?? 0).toString(16);
+      case "eth_getBalance":
+        return "0x" + (o.balance ?? 0n).toString(16);
+      case "eth_getCode":
+        return isVault && deployed ? "0x363d3d373d3d3d363d73" + "ab".repeat(20) + "5af43d82803e903d91602b57fd5bf3" : "0x";
+      case "eth_call": {
+        const data: string = params[0].data;
+        if (data.startsWith("0x652b9b41")) return word(o.isLeafVault ?? deployed ? 1 : 0);
+        if (isVault && deployed && getters[data]) return getters[data];
+        return "0x";
+      }
+    }
+    throw new Error("unexpected " + method);
+  });
+}
+
+export const selectorHex = (sig: string) => "0x" + Buffer.from(kitVault.selector(sig)).toString("hex");

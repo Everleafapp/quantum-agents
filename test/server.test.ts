@@ -14,7 +14,7 @@ async function connect(c: Context) {
   return client;
 }
 
-export const READ_ONLY = ["scan_address", "explain_exposure", "vault_address"];
+export const READ_ONLY = ["scan_address", "explain_exposure", "vault_address", "vault_status"];
 
 test("the server lists the read-only tools, all marked read-only, with strict inputs", async () => {
   const client = await connect(ctx());
