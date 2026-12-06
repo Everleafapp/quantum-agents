@@ -36,3 +36,16 @@ test("a bad argument comes back as a tool error, over MCP", async () => {
   assert.equal(x.isError, true);
   await client.close();
 });
+
+test("sign_vault_action is listed only when the operator configured a seed file, and takes no secret", async () => {
+  const signing = { seedFile: "/secure/phrase.txt", ledgerFile: "/secure/ledger.json", treeDir: "/secure", maxValueWei: null };
+  const client = await connect(ctx(undefined, { signing }));
+  const { tools } = await client.listTools();
+  assert.deepEqual(tools.map((t) => t.name).sort(), [...READ_ONLY, "sign_vault_action"].sort());
+  const sign = tools.find((t) => t.name === "sign_vault_action")!;
+  assert.equal(sign.annotations?.readOnlyHint, false);
+  assert.equal(sign.annotations?.destructiveHint, true);
+  const props = Object.keys(sign.inputSchema.properties ?? {});
+  assert.ok(!props.some((p) => /seed|phrase|mnemonic|key|secret|file|ledger|leaf/i.test(p)), props.join(","));
+  await client.close();
+});
