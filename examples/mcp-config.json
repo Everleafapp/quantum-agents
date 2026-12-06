@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "quantum-agents": {
+      "command": "npx",
+      "args": ["-y", "github:Everleafapp/quantum-agents"],
+      "env": {}
+    }
+  }
+}
