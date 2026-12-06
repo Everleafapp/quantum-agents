@@ -12,8 +12,8 @@ import { NAME, VERSION } from "./version.js";
 export const INSTRUCTIONS =
   "Everleaf Quantum Kit tools. scan_address reports whether an address's public key is already on-chain (and so open " +
   "to a future quantum attack) and what balance sits under it; explain_exposure explains a verdict; vault_address " +
-  "predicts a Leaf Vault address from public data and vault_status reads a vault's on-chain state (Leaf Vaults are " +
-  "beta and not audited). Report results plainly: no machine today can break these keys, and nothing here is " +
+  "predicts a Leaf Vault address from public data and vault_status reads a vault's on-chain state; prepare_vault_action " +
+  "builds an unsigned batch and its digest (Leaf Vaults are beta and not audited). Report results plainly: no machine today can break these keys, and nothing here is " +
   "'quantum-proof'.";
 
 /** The tools this context exposes. */

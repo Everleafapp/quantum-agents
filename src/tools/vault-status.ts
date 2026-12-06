@@ -5,7 +5,7 @@
 import { exposure, vault } from "@everleaf/quantum-kit";
 import { z } from "zod";
 import { ToolError } from "../errors.js";
-import { evmAddress, vaultChain } from "../validate.js";
+import { evmAddress, vaultChain, type Hex } from "../validate.js";
 import { defineTool, rpcOptions, rpcsFor, type Context } from "./types.js";
 
 const LEAVES = 4096;
@@ -15,7 +15,7 @@ export const LOW_LEAVES = 100;
 
 export interface StatusResult {
   chain: { id: string; name: string; chainId: number };
-  vault: string;
+  vault: Hex;
   deployed: boolean;
   state: vault.VaultState;
   balanceRaw: string;
