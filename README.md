@@ -19,6 +19,8 @@ crypto addresses and work with Leaf Vaults, built on the open-source
 | `prepare_vault_action` | An unsigned vault batch (send, token transfer, contract call, regrow, guardian, cancel recovery) and the digest its next one-time key must sign | public RPC | none |
 | `starknet_exposure_check` | A Starknet address: deployed or not, which signer the account uses (STARK-curve key, Ethereum-address owner, GUID signer, leaf account), whether that key is on-chain, STRK and ETH under it, and the upgrade path if exposed | public Starknet RPC | none |
 | `leaf_account_info` | A [Starknet leaf account](https://github.com/Everleafapp/leaf-account-starknet)'s state: tree height and epoch, leaves used and left, guardian, delay, STRK limit, newest queued batches | public Starknet RPC | none |
+| `check_destination` | Before any move: may funds go to this Leaf Vault, Starknet leaf account or plain address on that chain? `allowed`, a level (ok, warn, refuse), a stable code and a plain message; refuses when the chain cannot be read. From [Quantum Kit](https://github.com/Everleafapp/quantum-kit)'s guard | public RPC (or `offline`) | none |
+| `quantum_readiness` | Dated, sourced notes on where Bitcoin, Ethereum/EVM, Solana and Starknet stand (live, scheduled, proposal, plan) and what a holder can do today | none | none |
 | `sign_vault_action` | **Off by default.** Signs a batch with the operator's vault key and the next unused leaf; never submits | public RPC | operator's seed file |
 
 Every tool takes strict arguments (unknown fields are refused) and returns JSON. Amounts are decimal strings in base
@@ -41,7 +43,9 @@ WOTS+ one-time keys over keccak256: **quantum-resistant** on the assumption that
 
 ## Install
 
-Node 20.19 or later. The package is not on npm; it installs from GitHub and builds itself.
+Node 20.19 or later. The package is not on npm yet; it installs from GitHub and builds itself. It is packaged for
+npm (`@everleaf/quantum-agents`) and for the official MCP Registry (`server.json`, name
+`io.github.Everleafapp/quantum-agents`); publishing both is a separate step for the maintainers.
 
 ```sh
 npx -y github:Everleafapp/quantum-agents --version

@@ -24,3 +24,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: node dist/bin.js --version
+      - name: npm package contents (no publish)
+        run: npm pack --dry-run

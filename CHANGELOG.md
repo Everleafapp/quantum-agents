@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-07)
+
+- `check_destination`: the Quantum Kit 0.2.0 guard as a tool. Refuses Leaf Vault destinations on chains without the
+  factory or program, contracts the factory did not make, addresses that have already sent, unreadable chains, and
+  wrong Starknet accounts; warns for plain addresses. `offline` runs only the checks that need no network.
+- `quantum_readiness`: dated, sourced notes per chain (Bitcoin, Ethereum/EVM, Solana, Starknet) in
+  `src/readiness.ts`, with a status word for each item.
+- The skill tells agents to run `check_destination` before any move and to quote dates from `quantum_readiness`.
+- Packaging: publishable `package.json` (`mcpName`, `publishConfig`), `server.json` for the official MCP Registry.
+  Not published.
+- Quantum Kit pinned to commit `54d7d88` (0.2.0, the guard).
+
+## 0.1.x
 
 - `starknet_exposure_check`: a Starknet address's deployment, signer kind (STARK-curve key, Ethereum-address owner,
   GUID signer, leaf account), exposure, STRK and ETH balances, and the in-place upgrade path when exposed.
