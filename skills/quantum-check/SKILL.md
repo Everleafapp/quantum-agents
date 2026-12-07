@@ -1,12 +1,13 @@
 ---
 name: quantum-check
-description: Check whether a crypto address's public key is already on-chain (its exposure to a future quantum computer), explain the result honestly, and work with Leaf Vaults (hash-based one-time-key wallets) through the Everleaf quantum-agents MCP server. Use when someone asks if their wallet is "quantum safe", wants an address checked for quantum exposure, or asks about a Leaf Vault's address, state or a vault transaction.
+description: Check whether a crypto address's public key is already on-chain (its exposure to a future quantum computer), explain the result honestly, and work with Leaf Vaults and Starknet leaf accounts (hash-based one-time-key wallets) through the Everleaf quantum-agents MCP server. Use when someone asks if their wallet is "quantum safe", wants an address checked for quantum exposure, or asks about a Leaf Vault's address, state or a vault transaction.
 ---
 
 # Quantum check
 
 This skill uses the `quantum-agents` MCP server (tools `scan_address`, `explain_exposure`, `vault_address`,
-`vault_status`, `prepare_vault_action`, and `sign_vault_action` only if the operator turned signing on).
+`vault_status`, `prepare_vault_action`, `starknet_exposure_check`, `leaf_account_info`, and `sign_vault_action` only
+if the operator turned signing on).
 
 ## Say it honestly
 
@@ -23,7 +24,9 @@ This skill uses the `quantum-agents` MCP server (tools `scan_address`, `explain_
 
 ## Checking an address
 
-1. Call `scan_address` with the address (EVM `0x…`, Solana, or Bitcoin). For EVM you may narrow `chains`.
+1. Call `scan_address` with the address (EVM `0x…` of 40 hex digits, Starknet `0x…` of 41 to 64, Solana, or
+   Bitcoin). For EVM you may narrow `chains`. For a Starknet account, `starknet_exposure_check` also says which kind
+   of signer it uses.
 2. Report the verdict (`exposure`), the one-line `reason`, and per chain only the rows that matter (exposed with a
    balance, hidden with a balance, vault, contract). Quote amounts as returned, with their symbol.
 3. If the user wants to know what it means, call `explain_exposure` with the status (and `family`, and for Bitcoin
@@ -36,6 +39,18 @@ Facts worth knowing when you explain:
 - Solana: the address is the public key, so every key-controlled Solana address is exposed.
 - Bitcoin: Taproot (`bc1p…`) and pay-to-public-key show the key at once; key-hash types show it after the first spend.
 - A contract has no key of its own; it is as safe as whoever controls it.
+- Starknet: every account is a contract. A STARK-curve account (the default for most wallets) shows its key from
+  deployment, even before it sends; an account owned by an Ethereum address shows it with the first transaction; an
+  address with nothing deployed yet shows only a hash. A leaf account uses hash-based one-time keys.
+
+## Starknet leaf accounts
+
+- `leaf_account_info` reads a leaf account: tree height and epoch, transaction leaves used and left, guardian, delay,
+  the STRK limit, and the newest queued batches. Pass on its `warnings`, especially a queued batch the owner did not
+  sign (the account or the guardian can cancel it until it becomes runnable).
+- An exposed Starknet account can become a leaf account at the same address, or be emptied into a new one
+  (`upgrade` in the `starknet_exposure_check` result). The leaf account is beta and not audited; say so, and suggest
+  small amounts.
 
 ## Leaf Vaults
 
