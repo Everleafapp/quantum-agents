@@ -43,6 +43,21 @@ Facts worth knowing when you explain:
   deployment, even before it sends; an account owned by an Ethereum address shows it with the first transaction; an
   address with nothing deployed yet shows only a hash. A leaf account uses hash-based one-time keys.
 
+## Before any move: `check_destination`
+
+- Run `check_destination` on every destination before you suggest or build a move to it: a Leaf Vault address
+  only belongs to someone on a chain where the vault factory (EVM) or program (Solana) is deployed, and coins sent
+  to a vault address anywhere else can never be moved. A Starknet destination must be a leaf account.
+- If `allowed` is false, do not build or suggest the move; tell the user the `message`. If the level is `warn`
+  (a plain address, or an undeployed account), tell the user the `message` before going on.
+- `CHAIN_UNREAD` means the chain could not be read: say so and stop; never assume the destination is fine.
+
+## Where a chain stands: `quantum_readiness`
+
+- `quantum_readiness` returns dated, sourced notes for Bitcoin, Ethereum/EVM, Solana and Starknet. Quote the dates
+  and the status words (live, scheduled, proposal, plan, research). Never present a proposal or a plan as done, and
+  never give a date for when quantum computers will break keys.
+
 ## Starknet leaf accounts
 
 - `leaf_account_info` reads a leaf account: tree height and epoch, transaction leaves used and left, guardian, delay,
