@@ -20,7 +20,7 @@ test("the example script talks to the real server over stdio (offline path)", as
   const env = { ...process.env, QUANTUM_AGENTS_BIN: join(ROOT, "build", "src", "bin.js") };
   const err = await run(process.execPath, [join(ROOT, "examples", "check-address.mjs"), "not-an-address"], { env }).catch((e) => e);
   assert.equal(err.code, 1);
-  assert.match(err.stderr, /not an EVM, Solana or Bitcoin address/);
+  assert.match(err.stderr, /not an EVM, Starknet, Solana or Bitcoin address/);
   const usage = await run(process.execPath, [join(ROOT, "examples", "check-address.mjs")], { env }).catch((e) => e);
   assert.equal(usage.code, 1);
   assert.match(usage.stderr, /usage:/);

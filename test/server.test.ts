@@ -14,7 +14,7 @@ async function connect(c: Context) {
   return client;
 }
 
-export const READ_ONLY = ["scan_address", "explain_exposure", "vault_address", "vault_status", "prepare_vault_action"];
+export const READ_ONLY = ["scan_address", "explain_exposure", "vault_address", "vault_status", "prepare_vault_action", "starknet_exposure_check", "leaf_account_info"];
 
 test("the server lists the read-only tools, all marked read-only, with strict inputs", async () => {
   const client = await connect(ctx());
@@ -31,7 +31,7 @@ test("a bad argument comes back as a tool error, over MCP", async () => {
   const client = await connect(ctx());
   const r = await client.callTool({ name: "scan_address", arguments: { address: "not-an-address" } });
   assert.equal(r.isError, true);
-  assert.match((r.content as { text: string }[])[0].text, /not an EVM, Solana or Bitcoin address/);
+  assert.match((r.content as { text: string }[])[0].text, /not an EVM, Starknet, Solana or Bitcoin address/);
   const x = await client.callTool({ name: "scan_address", arguments: { address: "0x00", seed: "abc" } });
   assert.equal(x.isError, true);
   await client.close();

@@ -73,7 +73,7 @@ test("a dead network reports unread chains, not a verdict", async () => {
 test("refusals: unknown address, chains on a non-EVM address, unknown chain, extra arguments", async () => {
   const c = ctx();
   const bad = await call(scanAddress, { address: "hello" }, c);
-  assert.ok(!bad.ok && /not an EVM, Solana or Bitcoin address/.test(bad.error));
+  assert.ok(!bad.ok && /not an EVM, Starknet, Solana or Bitcoin address/.test(bad.error));
   const sol = await call(scanAddress, { address: "So11111111111111111111111111111111111111112", chains: ["bsc"] }, c);
   assert.ok(!sol.ok && /EVM addresses only/.test(sol.error));
   const chain = await call(scanAddress, { address: EVM, chains: ["mars"] }, c);

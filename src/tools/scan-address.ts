@@ -18,18 +18,18 @@ export const scanAddress = defineTool({
   name: "scan_address",
   title: "Scan an address for quantum exposure",
   description:
-    "Check whether an EVM, Solana or Bitcoin address has its public key visible on-chain (exposed), only a hash of it " +
+    "Check whether an EVM, Starknet, Solana or Bitcoin address has its public key visible on-chain (exposed), only a hash of it " +
     "(hidden), or is a contract or Leaf Vault, and how much native coin sits under an exposed key on each chain. " +
     "EVM addresses are read on every supported chain unless `chains` narrows it. Reads public data only.",
   input: z.strictObject({
-    address: z.string().min(1).max(200).describe("An EVM (0x...), Solana (base58) or Bitcoin address, or a raw Bitcoin public key"),
+    address: z.string().min(1).max(200).describe("An EVM (0x + 40 hex), Starknet (0x + 41 to 64 hex), Solana (base58) or Bitcoin address, or a raw Bitcoin public key"),
     chains: z.array(z.string().max(32)).min(1).max(20).optional().describe(`EVM only: chain ids to read (default all): ${exposure.EVM_CHAINS.map((c) => c.id).join(", ")}`),
   }),
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
   async run(args, ctx) {
     const address = args.address.trim();
     const family = exposure.detectFamily(address);
-    if (!family) throw new ToolError("not an EVM, Solana or Bitcoin address (or a raw Bitcoin public key)");
+    if (!family) throw new ToolError("not an EVM, Starknet, Solana or Bitcoin address (or a raw Bitcoin public key)");
     if (args.chains && family !== "evm") throw new ToolError("`chains` applies to EVM addresses only");
     const chains = args.chains ? [...new Map(args.chains.map((c) => evmChain(c, "chains")).map((c) => [c.id, c])).values()] : undefined;
 
@@ -39,6 +39,7 @@ export const scanAddress = defineTool({
       rpcs: ctx.config.rpcs,
       solanaRpcs: ctx.config.rpcs.solana,
       bitcoinApis: ctx.config.rpcs.bitcoin,
+      starknetRpcs: ctx.config.rpcs.starknet,
     });
 
     const atRisk = new Map<string, { raw: bigint; decimals: number }>();

@@ -2,7 +2,7 @@
  * Server configuration, read once from the environment. Everything is optional: with no environment at all the
  * server is read-only and uses the Quantum Kit's public endpoints.
  *
- *   QK_RPC_<ID>=url[,url]            your own endpoints for a chain (QK_RPC_BSC, QK_RPC_SOLANA, QK_RPC_BITCOIN, ...)
+ *   QK_RPC_<ID>=url[,url]            your own endpoints for a chain (QK_RPC_BSC, QK_RPC_SOLANA, QK_RPC_BITCOIN, QK_RPC_STARKNET, ...)
  *   QUANTUM_AGENTS_TIMEOUT_MS=ms     per-request timeout (default 10000)
  *
  * Signing (off unless QUANTUM_AGENTS_SEED_FILE is set; read SECURITY.md first):
