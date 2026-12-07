@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Everleafapp/quantum-agents",
+  "title": "Everleaf Quantum Agents",
+  "description": "Check addresses for quantum exposure, check destinations before a move, and read Leaf Vaults.",
+  "repository": {
+    "url": "https://github.com/Everleafapp/quantum-agents",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@everleaf/quantum-agents",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "QK_RPC_BSC",
+          "description": "Your own RPC endpoints for a chain, comma-separated (any QK_RPC_<CHAIN> works the same way)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "QUANTUM_AGENTS_TIMEOUT_MS",
+          "description": "Per-request timeout in milliseconds (default 10000)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "QUANTUM_AGENTS_SEED_FILE",
+          "description": "Turns on signing: path to a 0600 file holding a Leaf Vault phrase. Leave unset for read-only use; read SECURITY.md first",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
