@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- `starknet_exposure_check`: a Starknet address's deployment, signer kind (STARK-curve key, Ethereum-address owner,
+  GUID signer, leaf account), exposure, STRK and ETH balances, and the in-place upgrade path when exposed.
+- `leaf_account_info`: a Starknet leaf account's tree, leaves left, guardian, delay, STRK limit and newest queued
+  batches, with warnings for low leaves and queued batches.
+- `scan_address` reads Starknet addresses (0x + 41 to 64 hex digits); `QK_RPC_STARKNET` overrides the endpoints.
+- Quantum Kit pinned to commit `4b7bfbb` (Starknet exposure and signer).
+- The skill covers both new tools and Starknet's exposure rules.
+
 ## 0.1.0 (2026-12-06)
 
 First release. Beta, not audited.

@@ -12,11 +12,13 @@ crypto addresses and work with Leaf Vaults, built on the open-source
 
 | Tool | What it does | Network | Secret |
 |---|---|---|---|
-| `scan_address` | Is an EVM, Solana or Bitcoin address's public key already on-chain, and how much native coin sits under it, per chain? | public RPCs / APIs | none |
+| `scan_address` | Is an EVM, Starknet, Solana or Bitcoin address's public key already on-chain, and how much native coin sits under it, per chain? | public RPCs / APIs | none |
 | `explain_exposure` | Plain-language meaning of a verdict and the options someone has | none | none |
 | `vault_address` | The Leaf Vault address for a public tree root and salt (= `LeafVaultFactory.predict`) | none | none |
 | `vault_status` | A vault's on-chain state: deployed, balance, epoch, next leaf, leaves left, guardian, pending recovery | public RPC | none |
 | `prepare_vault_action` | An unsigned vault batch (send, token transfer, contract call, regrow, guardian, cancel recovery) and the digest its next one-time key must sign | public RPC | none |
+| `starknet_exposure_check` | A Starknet address: deployed or not, which signer the account uses (STARK-curve key, Ethereum-address owner, GUID signer, leaf account), whether that key is on-chain, STRK and ETH under it, and the upgrade path if exposed | public Starknet RPC | none |
+| `leaf_account_info` | A [Starknet leaf account](https://github.com/Everleafapp/leaf-account-starknet)'s state: tree height and epoch, leaves used and left, guardian, delay, STRK limit, newest queued batches | public Starknet RPC | none |
 | `sign_vault_action` | **Off by default.** Signs a batch with the operator's vault key and the next unused leaf; never submits | public RPC | operator's seed file |
 
 Every tool takes strict arguments (unknown fields are refused) and returns JSON. Amounts are decimal strings in base
@@ -84,7 +86,7 @@ All optional. With no environment the server is read-only and uses the Quantum K
 
 | Variable | Meaning |
 |---|---|
-| `QK_RPC_<ID>` | Your own endpoints for a chain, comma-separated, `https://` (or `http://` on localhost): `QK_RPC_BSC`, `QK_RPC_BASE`, `QK_RPC_SOLANA`, `QK_RPC_BITCOIN` (an Esplora API), ... |
+| `QK_RPC_<ID>` | Your own endpoints for a chain, comma-separated, `https://` (or `http://` on localhost): `QK_RPC_BSC`, `QK_RPC_BASE`, `QK_RPC_SOLANA`, `QK_RPC_BITCOIN` (an Esplora API), `QK_RPC_STARKNET` (JSON-RPC 0.10), ... |
 | `QUANTUM_AGENTS_TIMEOUT_MS` | Per-request timeout, 100 to 120000 (default 10000) |
 | `QUANTUM_AGENTS_SEED_FILE` | Absolute path to a file with a vault's 24-word phrase, mode `0600`. **Turns on `sign_vault_action`.** |
 | `QUANTUM_AGENTS_LEDGER` | The leaf ledger (default `ledger.json` next to the seed file) |
@@ -94,6 +96,9 @@ All optional. With no environment the server is read-only and uses the Quantum K
 EVM chains read by `scan_address`: Ethereum, Elysium, BNB Chain, Base, Arbitrum One, Avalanche C-Chain, HyperEVM,
 Robinhood Chain, MegaETH, Arc, Monad, X Layer, Stable. The Leaf Vault factory
 (`0x8a59Bf08A900Cc93e2df97A2Ed43490f5aB96DaF`) is on all of them except Ethereum.
+
+Starknet is read on mainnet through public JSON-RPC endpoints (the Quantum Kit's `STARKNET_RPCS`). The leaf account
+is beta and not audited.
 
 Privacy: the addresses you scan are sent to the RPC and API providers in use. Configure your own endpoints if that
 matters.
