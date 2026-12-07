@@ -78,7 +78,7 @@ MCP over stdio and logs one line to stderr when it is ready.
 
 [skills/quantum-check/SKILL.md](skills/quantum-check/SKILL.md) tells an agent how to use these tools and how to talk
 about quantum risk without overstating it. Copy the `skills/quantum-check` folder into your agent's skills directory
-(for example `.claude/skills/` in a project), next to the MCP server config.
+(see your agent's documentation for where it looks), next to the MCP server config.
 
 ## Configuration
 
