@@ -22,7 +22,7 @@
   },
   "engines": { "node": ">=20.19" },
   "dependencies": {
-    "@everleaf/quantum-kit": "git+https://github.com/Everleafapp/quantum-kit.git#7243f45a392c6a353991467bd3676d13d421363d",
+    "@everleaf/quantum-kit": "git+https://github.com/Everleafapp/quantum-kit.git#4b7bfbb7571d0823937f206a3723d460e45fcea2",
     "@modelcontextprotocol/sdk": "1.32.1",
     "zod": "4.6.7"
   },
