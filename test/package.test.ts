@@ -23,6 +23,10 @@ test("npm package and MCP Registry server.json agree", () => {
   assert.ok(pkg.bin["quantum-agents"]);
 });
 
+test("bin paths are in the form npm keeps (no leading ./, which npm 11 drops at publish)", () => {
+  for (const [name, path] of Object.entries(pkg.bin as Record<string, string>)) assert.doesNotMatch(path, /^\.\//, `bin ${name}`);
+});
+
 test("the quantum-kit dependency is pinned to a commit", () => {
   assert.match(pkg.dependencies["@everleaf/quantum-kit"], /#[0-9a-f]{40}$/);
 });
