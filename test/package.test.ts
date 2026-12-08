@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { VERSION } from "../src/version.js";
 
 const root = new URL("../../", import.meta.url);
@@ -29,4 +31,11 @@ test("bin paths are in the form npm keeps (no leading ./, which npm 11 drops at 
 
 test("the quantum-kit dependency is pinned to a commit", () => {
   assert.match(pkg.dependencies["@everleaf/quantum-kit"], /#[0-9a-f]{40}$/);
+});
+
+test("the prepublish check blocks publishing while quantum-kit is a git dependency", () => {
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL("scripts/prepublish-check.mjs", root))], { encoding: "utf8" });
+  const gitDep = /^git\+/.test(pkg.dependencies["@everleaf/quantum-kit"]);
+  assert.equal(r.status, gitDep ? 1 : 0, r.stderr);
+  if (gitDep) assert.match(r.stderr, /publish it to npm first/);
 });
