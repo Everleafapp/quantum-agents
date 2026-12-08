@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1 (2026-12-08)
+
+Packaging only, no tool changes.
+
+- `bin` is written as `dist/bin.js`. With `./dist/bin.js`, npm 11.11 dropped the `quantum-agents` command at publish
+  time (seen with `npm publish --dry-run`), so `npx @everleaf/quantum-agents` would not have started the server.
+- Quantum Kit pinned to 0.2.1 (commit 4aa70a2).
+- `scripts/prepublish-check.mjs` runs before `npm publish` and refuses while a dependency is a git URL, while
+  `server.json` and `package.json` disagree, or while a `bin` file is missing.
+- `npm run pack:check` lists what would be published.
+
 ## 0.2.0 (2026-12-07)
 
 - `check_destination`: the Quantum Kit 0.2.0 guard as a tool. Refuses Leaf Vault destinations on chains without the
